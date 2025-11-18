@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "184947416660",
+    "project_id": "vibe-fc28f",
+    "storage_bucket": "vibe-fc28f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:184947416660:android:f63d368b4a1b3de32fd7c1",
+        "android_client_info": {
+          "package_name": "com.example.vibe"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIe5xuiFTdqhaXRXjQlQ5NJFYXb3mYOpE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
