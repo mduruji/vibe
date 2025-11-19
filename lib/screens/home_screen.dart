@@ -14,14 +14,14 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final List<Map<String, dynamic>> messageBoards = [
-    {'name': 'General', 'icon': Icons.chat, 'color': Colors.blue},
-    {'name': 'Technology', 'icon': Icons.computer, 'color': Colors.green},
-    {'name': 'Sports', 'icon': Icons.sports_basketball, 'color': Colors.orange},
-    {'name': 'Gaming', 'icon': Icons.sports_esports, 'color': Colors.purple},
-    {'name': 'Music', 'icon': Icons.music_note, 'color': Colors.pink},
-    {'name': 'Movies', 'icon': Icons.movie, 'color': Colors.red},
-    {'name': 'Books', 'icon': Icons.book, 'color': Colors.brown},
-    {'name': 'Food', 'icon': Icons.restaurant, 'color': Colors.amber},
+    {'name': 'Vibe Lounge', 'icon': Icons.chat, 'color': Colors.blue},
+    {'name': 'Tech Vibes', 'icon': Icons.computer, 'color': Colors.green},
+    {'name': 'Sports Vibes', 'icon': Icons.sports_basketball, 'color': Colors.orange},
+    {'name': 'Gaming Vibes', 'icon': Icons.sports_esports, 'color': Colors.purple},
+    {'name': 'Music Vibes', 'icon': Icons.music_note, 'color': Colors.pink},
+    {'name': 'Movie Vibes', 'icon': Icons.movie, 'color': Colors.red},
+    {'name': 'Book Vibes', 'icon': Icons.book, 'color': Colors.brown},
+    {'name': 'Food Vibes', 'icon': Icons.restaurant, 'color': Colors.amber},
   ];
 
   void _logout() async {
@@ -38,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Message Boards'),
+        title: const Text('Vibe Boards'),
         backgroundColor: Colors.blue.shade700,
         foregroundColor: Colors.white,
       ),
@@ -53,7 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               accountName: Text(
-                FirebaseAuth.instance.currentUser?.displayName ?? 'User',
+                FirebaseAuth.instance.currentUser?.displayName ?? 'Vibe User',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               accountEmail: Text(
@@ -70,10 +70,8 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             ListTile(
               leading: const Icon(Icons.forum),
-              title: const Text('Message Boards'),
-              onTap: () {
-                Navigator.pop(context);
-              },
+              title: const Text('Vibe Boards'),
+              onTap: () => Navigator.pop(context),
             ),
             ListTile(
               leading: const Icon(Icons.person),
@@ -82,9 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const ProfileScreen(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const ProfileScreen()),
                 );
               },
             ),
@@ -95,9 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Navigator.pop(context);
                 Navigator.push(
                   context,
-                  MaterialPageRoute(
-                    builder: (context) => const SettingsScreen(),
-                  ),
+                  MaterialPageRoute(builder: (context) => const SettingsScreen()),
                 );
               },
             ),
@@ -153,7 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                subtitle: Text('Tap to open ${board['name']} board'),
+                subtitle: Text('Tap to open ${board['name']}'),
                 trailing: const Icon(Icons.arrow_forward_ios),
                 onTap: () {
                   Navigator.push(

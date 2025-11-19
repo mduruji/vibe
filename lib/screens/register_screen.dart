@@ -20,7 +20,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool _isLoading = false;
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
-  String _selectedRole = 'User';
+  String _selectedRole = 'Vibe User';
 
   @override
   void dispose() {
@@ -38,14 +38,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
     setState(() => _isLoading = true);
 
     try {
-      // Create user in Firebase Auth
       UserCredential userCredential =
           await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: _emailController.text.trim(),
         password: _passwordController.text,
       );
 
-      // Store user data in Firestore
       await FirebaseFirestore.instance
           .collection('users')
           .doc(userCredential.user!.uid)
@@ -114,7 +112,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     const Icon(Icons.person_add, size: 80, color: Colors.white),
                     const SizedBox(height: 20),
                     const Text(
-                      'Create Account',
+                      'Join Vibe',
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.bold,
@@ -187,7 +185,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 prefixIcon: Icon(Icons.work),
                                 border: OutlineInputBorder(),
                               ),
-                              items: ['User', 'Moderator', 'Admin']
+                              items: ['Vibe User', 'Moderator', 'Admin']
                                   .map((role) => DropdownMenuItem(
                                         value: role,
                                         child: Text(role),
@@ -205,9 +203,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 prefixIcon: const Icon(Icons.lock),
                                 border: const OutlineInputBorder(),
                                 suffixIcon: IconButton(
-                                  icon: Icon(_obscurePassword
-                                      ? Icons.visibility_off
-                                      : Icons.visibility),
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? Icons.visibility_off
+                                        : Icons.visibility,
+                                  ),
                                   onPressed: () {
                                     setState(() {
                                       _obscurePassword = !_obscurePassword;
@@ -234,9 +234,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 prefixIcon: const Icon(Icons.lock_outline),
                                 border: const OutlineInputBorder(),
                                 suffixIcon: IconButton(
-                                  icon: Icon(_obscureConfirmPassword
-                                      ? Icons.visibility_off
-                                      : Icons.visibility),
+                                  icon: Icon(
+                                    _obscureConfirmPassword
+                                        ? Icons.visibility_off
+                                        : Icons.visibility,
+                                  ),
                                   onPressed: () {
                                     setState(() {
                                       _obscureConfirmPassword =
@@ -271,7 +273,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 ),
                                 child: _isLoading
                                     ? const CircularProgressIndicator(
-                                        color: Colors.white)
+                                        color: Colors.white,
+                                      )
                                     : const Text(
                                         'Register',
                                         style: TextStyle(fontSize: 18),

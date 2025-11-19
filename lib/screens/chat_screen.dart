@@ -20,7 +20,7 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final _messageController = TextEditingController();
   final _scrollController = ScrollController();
-  String _userName = 'User';
+  String _userName = 'Vibe User';
 
   @override
   void initState() {
@@ -38,11 +38,9 @@ class _ChatScreenState extends State<ChatScreen> {
   Future<void> _loadUserName() async {
     final userId = FirebaseAuth.instance.currentUser?.uid;
     if (userId != null) {
-      final userDoc = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(userId)
-          .get();
-      
+      final userDoc =
+          await FirebaseFirestore.instance.collection('users').doc(userId).get();
+
       if (userDoc.exists) {
         setState(() {
           _userName = '${userDoc['firstName']} ${userDoc['lastName']}';
@@ -70,8 +68,7 @@ class _ChatScreenState extends State<ChatScreen> {
       });
 
       _messageController.clear();
-      
-      // Scroll to bottom after sending
+
       Future.delayed(const Duration(milliseconds: 300), () {
         if (_scrollController.hasClients) {
           _scrollController.animateTo(
@@ -128,25 +125,18 @@ class _ChatScreenState extends State<ChatScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.chat_bubble_outline,
-                          size: 64,
-                          color: Colors.grey.shade400,
-                        ),
+                        Icon(Icons.chat_bubble_outline,
+                            size: 64, color: Colors.grey.shade400),
                         const SizedBox(height: 16),
                         Text(
                           'No messages yet',
-                          style: TextStyle(
-                            fontSize: 18,
-                            color: Colors.grey.shade600,
-                          ),
+                          style:
+                              TextStyle(fontSize: 18, color: Colors.grey.shade600),
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Be the first to start the conversation!',
-                          style: TextStyle(
-                            color: Colors.grey.shade500,
-                          ),
+                          'Start the vibe.',
+                          style: TextStyle(color: Colors.grey.shade500),
                         ),
                       ],
                     ),
@@ -155,7 +145,6 @@ class _ChatScreenState extends State<ChatScreen> {
 
                 final messages = snapshot.data!.docs;
 
-                // Auto-scroll to bottom when new messages arrive
                 WidgetsBinding.instance.addPostFrameCallback((_) {
                   if (_scrollController.hasClients) {
                     _scrollController.animateTo(
@@ -171,7 +160,8 @@ class _ChatScreenState extends State<ChatScreen> {
                   padding: const EdgeInsets.all(16),
                   itemCount: messages.length,
                   itemBuilder: (context, index) {
-                    final message = messages[index].data() as Map<String, dynamic>;
+                    final message =
+                        messages[index].data() as Map<String, dynamic>;
                     final isCurrentUser = message['userId'] ==
                         FirebaseAuth.instance.currentUser?.uid;
 
@@ -244,10 +234,9 @@ class _ChatScreenState extends State<ChatScreen> {
               color: Colors.white,
               boxShadow: [
                 BoxShadow(
-                  color: Colors.grey.shade300,
-                  blurRadius: 4,
-                  offset: const Offset(0, -2),
-                ),
+                    color: Colors.grey.shade300,
+                    blurRadius: 4,
+                    offset: const Offset(0, -2)),
               ],
             ),
             child: Row(
@@ -256,14 +245,12 @@ class _ChatScreenState extends State<ChatScreen> {
                   child: TextField(
                     controller: _messageController,
                     decoration: InputDecoration(
-                      hintText: 'Type a message...',
+                      hintText: 'Send a vibe...',
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(24),
                       ),
                       contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
+                          horizontal: 16, vertical: 12),
                     ),
                     maxLines: null,
                     textCapitalization: TextCapitalization.sentences,
